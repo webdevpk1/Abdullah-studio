@@ -1,0 +1,1017 @@
+# Abdullah-studio<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdullah Studio — Creative Developer &amp; Designer</title>
+<meta name="description" content="Abdullah Studio — building interactive, 3D-driven web experiences. Development, design, and motion under one roof.">
+<meta name="theme-color" content="#0a0b0f">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  /* ============================================================
+     ABDULLAH STUDIO — TOKENS
+     bg: near-black blueprint navy · accent: signal coral · accent-2: cathode mint
+     display: Bricolage Grotesque · body: Inter · utility: JetBrains Mono
+  ============================================================ */
+  :root{
+    --bg:        #0a0b0f;
+    --bg-soft:   #0f1117;
+    --surface:   #141720;
+    --surface-2: #1a1e29;
+    --line:      rgba(255,255,255,.09);
+    --line-soft: rgba(255,255,255,.05);
+    --text:      #edeef2;
+    --muted:     #8b8f9c;
+    --muted-2:   #5d6170;
+    --accent:    #0095ff; /* Changed to Blue neon for signature style */
+    --accent-soft: rgba(0, 149, 255, 0.14);
+    --accent-2:  #00e5ff;
+    --accent-2-soft: rgba(0, 229, 255, 0.14);
+    --purple:    #7c5cff;
+    --purple-soft: rgba(124,92,255,.16);
+    --hero-bg:   #ffffff;
+    --hero-text: #0a0b0f;
+    --hero-muted:#6b6b76;
+    --hero-line: rgba(10,11,15,.1);
+    --display: 'Bricolage Grotesque', 'Inter', sans-serif;
+    --body: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+    --ease: cubic-bezier(.16,.8,.24,1);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; background:var(--bg); }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    overflow-x:hidden;
+    line-height:1.5;
+    cursor:default;
+    overscroll-behavior-y:none;
+  }
+  ::selection{ background:var(--accent); color:#0a0b0f; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img,svg{ display:block; max-width:100%; }
+
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--bg); }
+  ::-webkit-scrollbar-thumb{ background:var(--surface-2); border-radius:10px; }
+  ::-webkit-scrollbar-thumb:hover{ background:var(--muted-2); }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--accent); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{ content:''; width:18px; height:1px; background:var(--accent); display:inline-block; }
+
+  h1,h2,h3,h4{ font-family:var(--display); font-weight:700; letter-spacing:-.01em; }
+
+  .btn{
+    font-family:var(--mono); font-size:13px; letter-spacing:.04em; text-transform:uppercase;
+    padding:15px 28px; border-radius:3px; border:1px solid var(--line); display:inline-flex;
+    align-items:center; gap:10px; transition:transform .35s var(--ease), background .35s, border-color .35s, color .35s;
+    cursor:pointer; background:transparent; color:var(--text);
+  }
+  .btn-primary{ background:var(--accent); color:#fff; border-color:var(--accent); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px -8px var(--accent-soft); filter:brightness(1.08); }
+  .btn-ghost{ border: 1px solid var(--line); }
+  .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.is-in{ opacity:1; transform:translateY(0); }
+  .reveal-delay-1{ transition-delay:.08s; }
+  .reveal-delay-2{ transition-delay:.16s; }
+  .reveal-delay-3{ transition-delay:.24s; }
+  .reveal-delay-4{ transition-delay:.32s; }
+
+  /* ===================== LOADER ===================== */
+  #loader{
+    position:fixed; inset:0; background:var(--bg); z-index:999;
+    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:18px;
+    transition:opacity .6s var(--ease), visibility .6s var(--ease);
+  }
+  #loader.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+  #loader svg{ width:120px; height:80px; overflow:visible; }
+  #loader path{
+    fill:none; stroke:var(--accent); stroke-width:3; stroke-linecap:round;
+    stroke-dasharray:340; stroke-dashoffset:340;
+    animation:draw 1.3s var(--ease) forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  #loader .ltext{
+    font-family:var(--mono); font-size:11px; letter-spacing:.2em; color:var(--muted-2);
+    text-transform:uppercase; opacity:0; animation:fadeIn .6s ease forwards .9s;
+  }
+  @keyframes fadeIn{ to{ opacity:1; } }
+
+  /* ===================== NAV ===================== */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 32px; transition:background .4s var(--ease), border-color .4s, padding .4s, color .4s;
+    border-bottom:1px solid transparent;
+    color:var(--hero-text);
+  }
+  nav.scrolled{ background:rgba(10,11,15,.82); backdrop-filter:blur(14px); border-color:var(--line); padding:14px 32px; color:var(--text); }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:18px; color:inherit; }
+  .logo .mark{ width:30px; height:30px; }
+  .logo .mark path{ fill:none; stroke:var(--accent); stroke-width:7; stroke-linecap:round; }
+  .nav-links{ display:flex; gap:38px; }
+  .nav-links a{
+    font-family:var(--mono); font-size:13px; letter-spacing:.04em; color:inherit; opacity:.62; position:relative;
+    transition:opacity .3s;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-6px; height:1px; width:0; background:var(--accent);
+    transition:width .35s var(--ease);
+  }
+  .nav-links a:hover{ opacity:1; }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{ display:flex; align-items:center; gap:18px; }
+  .nav-socials{ display:flex; gap:14px; }
+  .nav-socials a{ color:inherit; opacity:.62; font-size:15px; transition:color .3s, transform .3s, opacity .3s; }
+  .nav-socials a:hover{ color:var(--accent); opacity:1; transform:translateY(-2px); }
+  .burger{ display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:101; }
+  .burger span{ width:24px; height:2px; background:currentColor; transition:.3s var(--ease); }
+  .burger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2){ opacity:0; }
+  .burger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu{
+    position:fixed; inset:0; background:var(--bg); z-index:99; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:30px; transform:translateY(-100%); transition:transform .5s var(--ease);
+  }
+  .mobile-menu.open{ transform:translateY(0); }
+  .mobile-menu a{ font-family:var(--display); font-size:28px; font-weight:600; color:var(--text); }
+
+  /* ===================== HERO (WHITE) ===================== */
+  .hero{
+    position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding-top:90px; overflow:hidden; background:var(--hero-bg); color:var(--hero-text);
+  }
+  #grid-canvas{ position:absolute; inset:0; z-index:0; opacity:.7; }
+  .hero-glow{
+    position:absolute; top:-14%; right:-8%; width:50vw; height:50vw; border-radius:50%;
+    background:radial-gradient(circle, var(--purple-soft) 0%, transparent 70%); z-index:0; pointer-events:none;
+    filter:blur(10px);
+  }
+  .hero-glow.two{
+    position:absolute; bottom:-18%; left:-10%; width:42vw; height:42vw; border-radius:50%;
+    background:radial-gradient(circle, var(--accent-soft) 0%, transparent 70%); z-index:0; pointer-events:none;
+    filter:blur(10px);
+  }
+  .hero-inner{
+    position:relative; z-index:2; display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center;
+  }
+  .hero-tag{
+    font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    color:#0a8a55; margin-bottom:24px; display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--hero-line); padding:8px 16px; border-radius:99px; background:rgba(10,11,15,.02);
+  }
+  .hero-tag .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent-2); animation:pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; box-shadow:0 0 0 0 var(--accent-2-soft);} 50%{ opacity:.6; box-shadow:0 0 0 6px var(--accent-2-soft);} }
+
+  .hero h1{
+    font-size:clamp(40px, 6.6vw, 92px); line-height:.98; letter-spacing:-.02em;
+    text-transform:uppercase;
+  }
+  .hero h1 span{ display:block; }
+  .hero h1 .outline{
+    -webkit-text-stroke:1.5px var(--hero-text); color:transparent;
+  }
+  .hero h1 .accent-text{ color:var(--accent); }
+
+  .hero-sub{
+    margin-top:26px; max-width:480px; font-size:17px; color:var(--hero-muted); line-height:1.7;
+  }
+  .hero-sub strong{ color:var(--hero-text); font-weight:600; }
+
+  .hero-ctas{ margin-top:38px; display:flex; gap:18px; flex-wrap:wrap; }
+  .hero-ctas .btn-ghost{ border-color:var(--hero-line); color:var(--hero-text); }
+  .hero-ctas .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
+
+  .hero-meta{
+    margin-top:64px; display:flex; gap:48px; flex-wrap:wrap;
+    border-top:1px solid var(--hero-line); padding-top:24px;
+  }
+  .hero-meta .stat-num{ font-family:var(--display); font-size:30px; font-weight:700; color:var(--hero-text); }
+  .hero-meta .stat-label{ font-family:var(--mono); font-size:10.5px; color:var(--hero-muted); letter-spacing:.1em; text-transform:uppercase; margin-top:4px; }
+
+  .scroll-cue{
+    position:absolute; bottom:32px; left:32px; display:flex; align-items:center; gap:12px; z-index:2;
+    font-family:var(--mono); font-size:11px; color:var(--hero-muted); letter-spacing:.1em; text-transform:uppercase;
+  }
+  .scroll-cue .line{ width:1px; height:40px; background:linear-gradient(var(--accent), transparent); position:relative; overflow:hidden; }
+  .scroll-cue .line::after{
+    content:''; position:absolute; top:-40px; left:0; width:100%; height:40px; background:var(--hero-text);
+    animation:scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine{ 0%{ top:-40px; } 100%{ top:40px; } }
+
+  /* ===================== HERO — FLOATING BROWSER MOCKUP ===================== */
+  .hero-mock-wrap{
+    position:relative; z-index:2; display:flex; align-items:center; justify-content:center;
+    animation:mockFloat 6.5s ease-in-out infinite;
+  }
+  @keyframes mockFloat{ 0%,100%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-16px) rotate(.6deg); } }
+  .hero-mock{
+    width:100%; max-width:440px; border-radius:16px; background:#0c0d13;
+    box-shadow:0 40px 80px -30px rgba(10,11,15,.35), 0 0 0 1px var(--hero-line), 0 0 60px -10px var(--purple-soft);
+    overflow:hidden;
+  }
+  .hero-mock-bar{
+    display:flex; align-items:center; gap:6px; padding:12px 14px; background:#14161d; border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .hero-mock-bar span{ width:9px; height:9px; border-radius:50%; }
+  .hero-mock-bar span:nth-child(1){ background:#ff5f57; }
+  .hero-mock-bar span:nth-child(2){ background:#febc2e; }
+  .hero-mock-bar span:nth-child(3){ background:#28c840; }
+  .hero-mock-screen{
+    position:relative; height:280px; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 50% 40%, rgba(0, 149, 255, 0.35), transparent 60%), #0c0d13;
+    overflow:hidden;
+  }
+  .hero-mock-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+  .hero-mock-screen .ring{
+    position:absolute; width:170px; height:170px; border-radius:50%; border:1.5px solid var(--purple);
+    opacity:.55; animation:ringPulse 3s ease-in-out infinite;
+  }
+  .hero-mock-screen .ring.r2{ width:120px; height:120px; border-color:var(--accent); animation-delay:.4s; opacity:.4; }
+  @keyframes ringPulse{ 0%,100%{ transform:scale(1); opacity:.55; } 50%{ transform:scale(1.18); opacity:.15; } }
+  
+  .hero-mock-chip{
+    position:absolute; display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:10.5px;
+    color:#fff; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); padding:6px 10px;
+    border-radius:99px; backdrop-filter:blur(4px); animation:chipFloat 5s ease-in-out infinite;
+  }
+  .hero-mock-chip i{ color:var(--accent); font-size:10px; }
+  .hero-mock-chip.c1{ top:18px; left:18px; animation-delay:.2s; }
+  .hero-mock-chip.c2{ bottom:22px; right:18px; animation-delay:.8s; }
+  .hero-mock-chip.c3{ top:24px; right:24px; animation-delay:1.4s; }
+  @keyframes chipFloat{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-7px); } }
+  .hero-mock-foot{ padding:16px 18px; font-family:var(--mono); font-size:11px; color:#7d8190; letter-spacing:.06em; }
+  .hero-mock-foot strong{ color:#fff; font-weight:500; }
+  @media (max-width:900px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .hero-mock-wrap{ margin-top:40px; }
+    .hero-mock{ max-width:360px; }
+  }
+
+  .hero-divider{ position:absolute; bottom:-1px; left:0; width:100%; line-height:0; z-index:3; pointer-events:none; }
+  .hero-divider svg{ width:100%; height:70px; display:block; }
+  .hero-divider path{ fill:var(--bg); }
+  @media (max-width:560px){ .hero-divider svg{ height:40px; } }
+
+  /* ===================== HERO — FLOATING 3D SHAPES ===================== */
+  .hero-scene{ position:absolute; inset:0; z-index:1; pointer-events:none; }
+  .shape{ position:absolute; transform-style:preserve-3d; will-change:transform; }
+  .shape-cube{
+    width:86px; height:86px; top:16%; right:14%;
+    border:1.5px solid var(--accent); background:linear-gradient(135deg, var(--accent-soft), transparent);
+    border-radius:14px; animation:floatA 7s ease-in-out infinite, spinA 14s linear infinite;
+  }
+  .shape-ring{
+    width:130px; height:130px; top:54%; right:6%;
+    border:1.5px solid var(--accent-2); border-radius:50%; opacity:.7;
+    animation:floatB 9s ease-in-out infinite;
+  }
+  .shape-ring::after{
+    content:''; position:absolute; inset:18px; border:1px dashed var(--hero-line); border-radius:50%;
+  }
+  .shape-tri{
+    width:0; height:0; top:8%; right:32%;
+    border-left:34px solid transparent; border-right:34px solid transparent; border-bottom:58px solid var(--accent-soft);
+    filter:drop-shadow(0 0 0 var(--accent)); animation:floatC 8s ease-in-out infinite, spinB 18s linear infinite reverse;
+  }
+  .shape-dot-grid{
+    width:90px; height:90px; top:40%; right:30%;
+    background-image:radial-gradient(circle, var(--muted-2) 1.6px, transparent 1.8px);
+    background-size:14px 14px; opacity:.5; animation:floatA 11s ease-in-out infinite;
+  }
+  @keyframes floatA{ 0%,100%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-26px) rotate(8deg); } }
+  @keyframes floatB{ 0%,100%{ transform:translateY(0) translateX(0); } 50%{ transform:translateY(22px) translateX(-14px); } }
+  @keyframes floatC{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-16px); } }
+  @keyframes spinA{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+  @keyframes spinB{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+  @media (max-width:900px){ .hero-scene{ display:none; } }
+
+  /* ===================== HERO — KINETIC HEADLINE ===================== */
+  .hero h1{ overflow:visible; }
+  .hero h1 .line-mask{ display:block; overflow:hidden; }
+  .hero h1 .line-mask span{
+    display:inline-block; transform:translateY(115%) rotate(4deg); opacity:0;
+    transition:transform 1s var(--ease), opacity 1s var(--ease);
+  }
+  .hero h1.is-ready .line-mask span{ transform:translateY(0) rotate(0deg); opacity:1; }
+  .hero h1 .line-mask:nth-child(1) span{ transition-delay:.15s; }
+  .hero h1 .line-mask:nth-child(2) span{ transition-delay:.30s; }
+  .hero h1 .line-mask:nth-child(3) span{ transition-delay:.45s; }
+  .hero h1 .accent-text{
+    background:linear-gradient(100deg, var(--accent), var(--accent-2), var(--accent));
+    background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:gradientSweep 5s linear infinite;
+  }
+  @keyframes gradientSweep{ to{ background-position:200% center; } }
+
+  /* ===================== CURSOR GLOW ===================== */
+  #cursor-glow{
+    position:fixed; top:0; left:0; width:420px; height:420px; border-radius:50%; z-index:1;
+    background:radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+    transform:translate(-50%,-50%); pointer-events:none; opacity:0; transition:opacity .4s ease;
+    will-change:transform;
+  }
+  @media (max-width:900px){ #cursor-glow{ display:none; } }
+
+  /* ===================== MARQUEE ===================== */
+  .marquee-strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--bg-soft); overflow:hidden; padding:0; position:relative; z-index:2;
+  }
+  .marquee-row{ padding:14px 0; overflow:hidden; }
+  .marquee-row.alt{ border-top:1px solid var(--line-soft); }
+  .marquee-track{ display:flex; width:max-content; animation:marquee 26s linear infinite; }
+  .marquee-track.reverse{ animation:marqueeRev 32s linear infinite; }
+  .marquee-strip:hover .marquee-track{ animation-play-state:paused; }
+  .marquee-track span{
+    font-family:var(--display); font-size:26px; font-weight:600; color:var(--muted-2);
+    padding:0 28px; white-space:nowrap; display:flex; align-items:center; gap:28px; letter-spacing:-.01em;
+  }
+  .marquee-track span i{ color:var(--accent); font-size:11px; }
+  .marquee-row.alt .marquee-track span{ font-size:18px; color:transparent; -webkit-text-stroke:1px var(--muted-2); }
+  .marquee-row.alt .marquee-track span i{ color:var(--accent-2); }
+  @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  @keyframes marqueeRev{ from{ transform:translateX(-50%); } to{ transform:translateX(0); } }
+
+  /* ===================== SECTION SHARED ===================== */
+  section{ padding:140px 0; position:relative; }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:64px; flex-wrap:wrap; }
+  .section-head h2{ font-size:clamp(32px,4.5vw,52px); max-width:600px; }
+  .section-head p{ color:var(--muted); max-width:340px; font-size:15px; line-height:1.7; }
+
+  /* ===================== ABOUT / WHAT I DO ===================== */
+  .about-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .about-card{
+    background:var(--bg); padding:44px 36px; transition:background .4s var(--ease);
+    position:relative; overflow:hidden;
+  }
+  .about-card:hover{ background:var(--surface); }
+  .about-card .num{ font-family:var(--mono); font-size:12px; color:var(--muted-2); letter-spacing:.1em; }
+  .about-card .ic{
+    width:52px; height:52px; border-radius:12px; background:var(--surface-2); display:flex; align-items:center;
+    justify-content:center; margin:22px 0 26px; font-size:20px; color:var(--accent);
+    transition:transform .45s var(--ease), background .4s;
+  }
+  .about-card:hover .ic{ transform:rotate(-8deg) scale(1.08); background:var(--accent-soft); }
+  .about-card h3{ font-size:22px; margin-bottom:14px; }
+  .about-card p{ color:var(--muted); font-size:14.5px; line-height:1.75; }
+  .about-card .tags{ display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
+  .about-card .tags span{
+    font-family:var(--mono); font-size:11px; color:var(--muted); border:1px solid var(--line);
+    padding:5px 10px; border-radius:99px;
+  }
+
+  /* ===================== TECH STACK ===================== */
+  .stack-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:14px; perspective:900px; }
+  .key{
+    aspect-ratio:1; background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    transition:transform .25s ease, border-color .3s, background .3s; cursor:pointer; will-change:transform;
+  }
+  .key i{ font-size:24px; color:var(--text); transition:color .3s; }
+  .key span{ font-family:var(--mono); font-size:10px; letter-spacing:.05em; color:var(--muted-2); text-transform:uppercase; }
+  .key:hover{ border-color:var(--accent); background:var(--surface-2); }
+  .key:hover i{ color:var(--accent); }
+
+  /* ===================== PROCESS ===================== */
+  .process-list{ display:flex; flex-direction:column; }
+  .process-item{
+    display:grid; grid-template-columns:90px 1fr 200px; align-items:center; gap:24px;
+    padding:34px 0; border-top:1px solid var(--line); transition:padding .35s var(--ease);
+  }
+  .process-item:last-child{ border-bottom:1px solid var(--line); }
+  .process-item:hover{ padding-left:14px; }
+  .process-num{ font-family:var(--mono); font-size:14px; color:var(--accent); }
+  .process-body h4{ font-size:21px; margin-bottom:8px; }
+  .process-body p{ color:var(--muted); font-size:14.5px; max-width:520px; }
+  .process-tag{ font-family:var(--mono); font-size:11px; color:var(--muted-2); text-align:right; letter-spacing:.08em; text-transform:uppercase; }
+
+  /* ===================== PROJECTS ===================== */
+  .work-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:28px; }
+  .work-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+    position:relative; transition:transform .45s var(--ease), border-color .4s;
+  }
+  .work-card:hover{ transform:translateY(-6px); border-color:var(--line-soft); }
+  .work-thumb{
+    height:220px; position:relative; display:flex; align-items:center; justify-content:center;
+    overflow:hidden; background:linear-gradient(135deg, var(--surface-2), var(--bg-soft));
+  }
+  .work-thumb::before{
+    content:''; position:absolute; inset:0; background-image:radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0);
+    background-size:18px 18px; opacity:.6;
+  }
+  .work-thumb i{ font-size:46px; color:var(--muted-2); position:relative; z-index:1; transition:color .4s, transform .4s; }
+  .work-card:hover .work-thumb i{ color:var(--accent); transform:scale(1.12) rotate(6deg); }
+  .work-status{
+    position:absolute; top:16px; right:16px; font-family:var(--mono); font-size:10px; letter-spacing:.08em;
+    text-transform:uppercase; background:rgba(10,11,15,.7); border:1px solid var(--line); padding:5px 10px;
+    border-radius:99px; color:var(--accent-2); z-index:2;
+  }
+  .work-body{ padding:28px 30px 32px; }
+  .work-body .wnum{ font-family:var(--mono); font-size:11px; color:var(--muted-2); margin-bottom:10px; display:block; }
+  .work-body h3{ font-size:23px; margin-bottom:10px; display:flex; align-items:center; gap:10px; }
+  .work-body h3 i{ font-size:14px; color:var(--accent); opacity:0; transform:translateX(-6px); transition:.35s var(--ease); }
+  .work-card:hover h3 i{ opacity:1; transform:translateX(0); }
+  .work-body p{ color:var(--muted); font-size:14.5px; line-height:1.7; margin-bottom:18px; }
+  .work-stack{ display:flex; gap:8px; flex-wrap:wrap; }
+  .work-stack span{
+    font-family:var(--mono); font-size:10.5px; color:var(--muted); border:1px solid var(--line); padding:5px 10px; border-radius:6px;
+  }
+  .work-note{
+    text-align:center; margin-top:36px; font-family:var(--mono); font-size:12px; color:var(--muted-2);
+    letter-spacing:.04em;
+  }
+  .work-note a{ color:var(--accent); border-bottom:1px solid var(--accent); }
+
+  /* ===================== CONTACT ===================== */
+  .contact-wrap{ display:grid; grid-template-columns:1fr 1.15fr; gap:60px; }
+  .contact-side h2{ font-size:clamp(32px,4.5vw,50px); margin-bottom:20px; }
+  .contact-side p{ color:var(--muted); font-size:15.5px; line-height:1.8; max-width:420px; margin-bottom:36px; }
+  .contact-info{ display:flex; flex-direction:column; gap:20px; margin-bottom:36px; }
+  .contact-info a{ display:flex; align-items:center; gap:14px; color:var(--text); font-size:15px; transition:color .3s, gap .3s; }
+  .contact-info a:hover{ color:var(--accent); gap:18px; }
+  .contact-info i{ width:38px; height:38px; border:1px solid var(--line); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--accent); }
+  .availability{ display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:12px; color:var(--accent-2); letter-spacing:.06em; text-transform:uppercase; }
+  .availability .dot{ width:8px; height:8px; border-radius:50%; background:var(--accent-2); animation:pulse 1.8s infinite; }
+
+  form{ display:flex; flex-direction:column; gap:20px; }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field label{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted-2); }
+  .field input, .field textarea{
+    background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:15px 16px;
+    color:var(--text); font-family:var(--body); font-size:14.5px; transition:border-color .3s, background .3s;
+    resize:none;
+  }
+  .field input:focus, .field textarea:focus{ outline:none; border-color:var(--accent); background:var(--surface-2); }
+  .field textarea{ min-height:140px; }
+  .form-foot{ display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:6px; flex-wrap:wrap; }
+  .form-note{ font-family:var(--mono); font-size:11.5px; color:var(--muted-2); }
+  .form-msg{ font-family:var(--mono); font-size:12px; color:var(--accent-2); min-height:16px; }
+
+  /* ===================== FOOTER ===================== */
+  footer{ border-top:1px solid var(--line); padding:64px 0 36px; }
+  .footer-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap; margin-bottom:54px; }
+  .footer-brand .logo{ margin-bottom:14px; }
+  .footer-brand p{ color:var(--muted); font-size:14px; max-width:280px; line-height:1.7; }
+  .footer-cols{ display:flex; gap:64px; flex-wrap:wrap; }
+  .footer-col h5{ font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-2); margin-bottom:18px; }
+  .footer-col a{ display:block; color:var(--muted); font-size:14.5px; margin-bottom:12px; transition:color .3s; }
+  .footer-col a:hover{ color:var(--accent); }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+    padding-top:28px; border-top:1px solid var(--line-soft);
+    font-family:var(--mono); font-size:11.5px; color:var(--muted-2); letter-spacing:.04em;
+  }
+  .back-top{ display:flex; align-items:center; gap:8px; cursor:pointer; transition:color .3s; }
+  .back-top:hover{ color:var(--accent); }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 900px){
+    .nav-links{ display:none; }
+    .burger{ display:flex; }
+    .about-grid{ grid-template-columns:1fr; }
+    .stack-grid{ grid-template-columns:repeat(4,1fr); }
+    .work-grid{ grid-template-columns:1fr; }
+    .contact-wrap{ grid-template-columns:1fr; }
+    .process-item{ grid-template-columns:50px 1fr; }
+    .process-tag{ display:none; }
+    .hero-meta{ gap:32px; }
+  }
+  @media (max-width: 560px){
+    .wrap{ padding:0 20px; }
+    .stack-grid{ grid-template-columns:repeat(3,1fr); }
+    .form-row{ grid-template-columns:1fr; }
+    section{ padding:90px 0; }
+    .scroll-cue{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  }
+
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+  <div id="loader">
+    <svg viewBox="0 0 120 80">
+      <path d="M10,70 L35,12 L52,52 L62,28 L72,70 M62,46 L84,46 L100,70 M84,46 L96,28"/>
+    </svg>
+    <div class="ltext">Abdullah Studio</div>
+  </div>
+
+  <div id="cursor-glow"></div>
+
+  <nav id="nav">
+    <a href="#top" class="logo">
+      <svg class="mark" viewBox="0 0 30 30"><path d="M3,26 L11,5 L15,18 M15,18 L19,9 L27,26 M19,18 L25,18"/></svg>
+      Abdullah Studio
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#stack">Toolkit</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <div class="nav-socials">
+        <a href="https://www.instagram.com/abdullah.sohail98" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@inoxient.abdullah.1" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+      <a href="#contact" class="btn btn-primary" style="padding:10px 20px;">Let's talk</a>
+    </div>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#stack">Toolkit</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+    <div class="nav-socials" style="margin-top:20px;">
+      <a href="https://www.instagram.com/abdullah.sohail98" target="_blank" rel="noopener" style="font-size:24px;"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@inoxient.abdullah.1" target="_blank" rel="noopener" style="font-size:24px;"><i class="fa-brands fa-tiktok"></i></a>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <canvas id="grid-canvas"></canvas>
+    <div class="hero-glow"></div>
+    <div class="hero-glow two"></div>
+    <div class="hero-scene">
+      <div class="shape shape-cube"></div>
+      <div class="shape shape-ring"></div>
+      <div class="shape shape-tri"></div>
+      <div class="shape shape-dot-grid"></div>
+    </div>
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-tag"><span class="dot"></span> Available for projects</div>
+        <h1 id="heroHeading">
+          <span class="line-mask"><span class="accent-text">Design.</span></span>
+          <span class="line-mask"><span class="outline">Build.</span></span>
+          <span class="line-mask"><span>Animate.</span></span>
+        </h1>
+        <p class="hero-sub">
+          I'm <strong>Abdullah</strong> — a creative Web Designer &amp; Media Specialist running
+          <strong>Abdullah Studio</strong>. I mix clean interface layouts with high-end video editing and motion design to craft premium digital identities.
+        </p>
+        <div class="hero-ctas">
+          <a href="#work" class="btn btn-primary">View the work <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#contact" class="btn btn-ghost">Start a project</a>
+        </div>
+        <div class="hero-meta">
+          <div><div class="stat-num">04+</div><div class="stat-label">Years of Experience</div></div>
+          <div><div class="stat-num">10+</div><div class="stat-label">Tools mastered</div></div>
+          <div><div class="stat-num">100%</div><div class="stat-label">Custom layouts</div></div>
+        </div>
+      </div>
+
+      <div class="hero-mock-wrap">
+        <div class="hero-mock">
+          <div class="hero-mock-bar"><span></span><span></span><span></span></div>
+          <div class="hero-mock-screen">
+            <img src="profile.jpg" alt="Muhammad Abdullah Profile Artwork" onerror="this.style.display='none'">
+            <div class="ring"></div>
+            <div class="ring r2"></div>
+            <div class="hero-mock-chip c1"><i class="fa-solid fa-pen-ruler"></i> Web UI</div>
+            <div class="hero-mock-chip c2"><i class="fa-solid fa-video"></i> Video Pro</div>
+            <div class="hero-mock-chip c3"><i class="fa-solid fa-bolt"></i> Fast</div>
+          </div>
+          <div class="hero-mock-foot">Preview · <strong>abdullah.studio</strong> — live portfolio ✦</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="line"></span> Scroll</div>
+    <div class="hero-divider">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,30 C260,90 420,0 720,40 C1020,80 1180,10 1440,50 L1440,100 L0,100 Z"></path></svg>
+    </div>
+  </header>
+
+  <div class="marquee-strip">
+    <div class="marquee-row">
+      <div class="marquee-track" id="marqueeTrack">
+        <span><i class="fa-solid fa-circle"></i> Web Design <i class="fa-solid fa-circle"></i> Video Editing <i class="fa-solid fa-circle"></i> Motion Graphics <i class="fa-solid fa-circle"></i> UI/UX <i class="fa-solid fa-circle"></i> Repeat</span>
+        <span><i class="fa-solid fa-circle"></i> Web Design <i class="fa-solid fa-circle"></i> Video Editing <i class="fa-solid fa-circle"></i> Motion Graphics <i class="fa-solid fa-circle"></i> UI/UX <i class="fa-solid fa-circle"></i> Repeat</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>One studio, multi-discipline content deployment.</h2>
+        <p>I build custom interfaces and handle elite post-production. No ideas get lost between developer and content teams.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card reveal reveal-delay-1">
+          <span class="num">01</span>
+          <div class="ic"><i class="fa-solid fa-pen-ruler"></i></div>
+          <h3>Web Design</h3>
+          <p>Bespoke frontend layouts and dynamic structural frameworks optimized perfectly for desktop and mobile devices.</p>
+          <div class="tags"><span>HTML/CSS</span><span>Figma</span><span>UI/UX</span></div>
+        </div>
+        <div class="about-card reveal reveal-delay-2">
+          <span class="num">02</span>
+          <div class="ic"><i class="fa-solid fa-video"></i></div>
+          <h3>Video Editing</h3>
+          <p>Cinematic editing workflows, structural timing, dynamic multi-cam execution, and professional pacing.</p>
+          <div class="tags"><span>Premiere Pro</span><span>CapCut</span><span>VFX</span></div>
+        </div>
+        <div class="about-card reveal reveal-delay-3">
+          <span class="num">03</span>
+          <div class="ic"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h3>Motion Design</h3>
+          <p>Dynamic title designs, typography kinetic effects, and smooth audio post-processing workflows.</p>
+          <div class="tags"><span>After Effects</span><span>Photoshop</span><span>Audition</span></div>
+        </div>
+      </div>
+      
+      <div class="reveal reveal-delay-4" style="margin-top:50px; text-align:center;">
+         <a href="https://www.instagram.com/abdullah.sohail98" target="_blank" class="btn btn-primary" style="margin-right:15px;"><i class="fa-brands fa-instagram"></i> Follow Instagram</a>
+         <a href="https://www.tiktok.com/@inoxient.abdullah.1" target="_blank" class="btn btn-ghost"><i class="fa-brands fa-tiktok"></i> Follow TikTok</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" style="background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>The Production & Design Toolkit</h2>
+        <p>Hover a key — these are the core tools used daily to generate elite digital outputs and interface structures.</p>
+      </div>
+      <div class="stack-grid" id="stackGrid">
+        <div class="key"><i class="fa-solid fa-film" style="color:#9993ff;"></i><span>Premiere Pro</span></div>
+        <div class="key"><i class="fa-solid fa-burst" style="color:#cf93ff;"></i><span>After Effects</span></div>
+        <div class="key"><i class="fa-brands fa-figma" style="color:#ff7262;"></i><span>Figma</span></div>
+        <div class="key"><i class="fa-brands fa-html5" style="color:#e34f26;"></i><span>HTML5</span></div>
+        <div class="key"><i class="fa-brands fa-css3-alt" style="color:#1572b6;"></i><span>CSS3</span></div>
+        <div class="key"><i class="fa-brands fa-square-js" style="color:#f7df1e;"></i><span>JavaScript</span></div>
+        <div class="key"><i class="fa-solid fa-image" style="color:#31a8ff;"></i><span>Photoshop</span></div>
+        <div class="key"><i class="fa-solid fa-waveform-lines" style="color:#00e5ff;"></i><span>Audition</span></div>
+        <div class="key"><i class="fa-solid fa-clapperboard" style="color:#fff;"></i><span>CapCut</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>How a project actually moves.</h2>
+        <p>Same four steps every time — it's the order that keeps a build on schedule and on-brief.</p>
+      </div>
+      <div class="process-list">
+        <div class="process-item reveal">
+          <div class="process-num">01</div>
+          <div class="process-body"><h4>Discover</h4><p>Understand the goal, the audience, and what "done" actually looks like before any design starts.</p></div>
+          <div class="process-tag">Brief &amp; scope</div>
+        </div>
+        <div class="process-item reveal reveal-delay-1">
+          <div class="process-num">02</div>
+          <div class="process-body"><h4>Design Layouts</h4><p>Custom assets, structural token system, typographic setups, and custom signature editing styles.</p></div>
+          <div class="process-tag">Tokens &amp; layout</div>
+        </div>
+        <div class="process-item reveal reveal-delay-2">
+          <div class="process-num">03</div>
+          <div class="process-body"><h4>Build &amp; Render</h4><p>Clean front-end integration combined with smooth post-production cinematic asset generation.</p></div>
+          <div class="process-tag">Code &amp; Timeline</div>
+        </div>
+        <div class="process-item reveal reveal-delay-3">
+          <div class="process-num">04</div>
+          <div class="process-body"><h4>Launch</h4><p>Tested across devices, polished, and handed off — with room left for what comes after launch.</p></div>
+          <div class="process-tag">QA &amp; Deployment</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Selected Production Work.</h2>
+        <p>A look into strategic media developments, customized web layouts, and cinematic creations.</p>
+      </div>
+      <div class="work-grid">
+
+        <div class="work-card reveal reveal-delay-1">
+          <div class="work-thumb"><span class="work-status">Live</span><i class="fa-solid fa-laptop-code"></i></div>
+          <div class="work-body">
+            <span class="wnum">Project 01</span>
+            <h3>Premium Web Portfolios <i class="fa-solid fa-arrow-up-right"></i></h3>
+            <p>Responsive multi-discipline dark-themed creative portfolios embedded with layout interaction mechanics.</p>
+            <div class="work-stack"><span>HTML5</span><span>CSS3 Grid</span><span>UI Concept</span></div>
+          </div>
+        </div>
+
+        <div class="work-card reveal reveal-delay-2">
+          <div class="work-thumb"><span class="work-status">Cinematic</span><i class="fa-solid fa-video"></i></div>
+          <div class="work-body">
+            <span class="wnum">Project 02</span>
+            <h3>Event Highlight Films <i class="fa-solid fa-arrow-up-right"></i></h3>
+            <p>Cinematic wedding highlights (Mehndi, Barat, Valima) packed with sound design and dynamic grading sequences.</p>
+            <div class="work-stack"><span>Premiere Pro</span><span>Color Grading</span><span>Audio</span></div>
+          </div>
+        </div>
+
+        <div class="work-card reveal reveal-delay-3">
+          <div class="work-thumb"><span class="work-status">Viral</span><i class="fa-solid fa-bolt"></i></div>
+          <div class="work-body">
+            <span class="wnum">Project 03</span>
+            <h3>Social Media Reels <i class="fa-solid fa-arrow-up-right"></i></h3>
+            <p>High-retention social assets built for TikTok and Instagram Reels using advanced pacing and motion graphics text layers.</p>
+            <div class="work-stack"><span>After Effects</span><span>CapCut Pro</span><span>Motion Tech</span></div>
+          </div>
+        </div>
+
+        <div class="work-card reveal reveal-delay-4">
+          <div class="work-thumb"><span class="work-status">Design</span><i class="fa-solid fa-palette"></i></div>
+          <div class="work-body">
+            <span class="wnum">Project 04</span>
+            <h3>Brand Graphics Asset Hub <i class="fa-solid fa-arrow-up-right"></i></h3>
+            <p>High click-through thumbnail graphics structures and minimalist vector visual elements.</p>
+            <div class="work-stack"><span>Photoshop</span><span>Figma</span><span>Visual ID</span></div>
+          </div>
+        </div>
+
+      </div>
+      <p class="work-note">Want to start a new collaboration? <a href="#contact">Let's talk →</a></p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-wrap">
+        <div class="contact-side reveal">
+          <div class="eyebrow">Let's build</div>
+          <h2>Got a project in mind?</h2>
+          <p>Tell me what you're trying to build — even if it's rough. I'll get back to you with thoughts and a rough scope within a couple of days.</p>
+          <div class="contact-info">
+            <a href="mailto:hello@abdullah.studio"><i class="fa-solid fa-envelope"></i> hello@abdullah.studio</a>
+            <a href="https://www.instagram.com/abdullah.sohail98" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> @abdullah.sohail98</a>
+            <a href="https://www.tiktok.com/@inoxient.abdullah.1" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> @inoxient.abdullah.1</a>
+          </div>
+          <div class="availability"><span class="dot"></span> Currently taking on new projects</div>
+        </div>
+
+        <form id="contactForm" class="reveal reveal-delay-2">
+          <div class="form-row">
+            <div class="field">
+              <label for="fname">Name</label>
+              <input id="fname" name="name" type="text" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="femail">Email</label>
+              <input id="femail" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fmsg">Message</label>
+            <textarea id="fmsg" name="message" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <div class="form-foot">
+            <span class="form-note">Opens your email app to send — nothing is collected here.</span>
+            <button type="submit" class="btn btn-primary">Send message <i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+          <span class="form-msg" id="formMsg"></span>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#top" class="logo">
+            <svg class="mark" viewBox="0 0 30 30"><path d="M3,26 L11,5 L15,18 M15,18 L19,9 L27,26 M19,18 L25,18"/></svg>
+            Abdullah Studio
+          </a>
+          <p>Development, design, and motion — built under one roof, shipped without the runaround.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h5>Navigate</h5>
+            <a href="#about">About</a>
+            <a href="#stack">Toolkit</a>
+            <a href="#work">Work</a>
+          </div>
+          <div class="footer-col">
+            <h5>Connect</h5>
+            <a href="https://www.instagram.com/abdullah.sohail98" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.tiktok.com/@inoxient.abdullah.1" target="_blank" rel="noopener">TikTok</a>
+            <a href="mailto:hello@abdullah.studio">Email</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Abdullah Studio. All rights reserved.</span>
+        <span class="back-top" id="backTop">Back to top <i class="fa-solid fa-arrow-up"></i></span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // ===================== LOADER =====================
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    setTimeout(() => {
+      loader.classList.add('hide');
+      document.getElementById('heroHeading').classList.add('is-ready');
+    }, 1300);
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ===================== CURSOR GLOW =====================
+  const glow = document.getElementById('cursor-glow');
+  let glowX = window.innerWidth / 2, glowY = window.innerHeight / 2;
+  let targetX = glowX, targetY = glowY;
+  window.addEventListener('mousemove', (e) => {
+    targetX = e.clientX; targetY = e.clientY;
+    glow.style.opacity = '1';
+  });
+  window.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+  function animateGlow(){
+    glowX += (targetX - glowX) * 0.12;
+    glowY += (targetY - glowY) * 0.12;
+    glow.style.transform = `translate(${glowX}px, ${glowY}px) translate(-50%,-50%)`;
+    requestAnimationFrame(animateGlow);
+  }
+  animateGlow();
+
+  // ===================== HERO SHAPES PARALLAX =====================
+  const shapes = document.querySelectorAll('.shape');
+  window.addEventListener('mousemove', (e) => {
+    const px = e.clientX / window.innerWidth - 0.5;
+    const py = e.clientY / window.innerHeight - 0.5;
+    shapes.forEach((s, i) => {
+      const depth = (i + 1) * 10;
+      s.style.marginLeft = `${px * depth}px`;
+      s.style.marginTop = `${py * depth}px`;
+    });
+  });
+
+  // ===================== NAV SCROLL STATE =====================
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // ===================== MOBILE MENU =====================
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    burger.classList.remove('open');
+  }));
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { mobileMenu.classList.remove('open'); burger.classList.remove('open'); }
+  });
+
+  // ===================== BACK TO TOP =====================
+  document.getElementById('backTop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ===================== SCROLL REVEAL =====================
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => io.observe(el));
+
+  // ===================== TECH KEY TILT =====================
+  document.querySelectorAll('.key').forEach(key => {
+    key.addEventListener('mousemove', (e) => {
+      const rect = key.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      key.style.transform = `perspective(400px) rotateX(${y * -18}deg) rotateY(${x * 18}deg) translateY(-3px)`;
+    });
+    key.addEventListener('mouseleave', () => { key.style.transform = ''; });
+  });
+
+  // ===================== PROJECT CARD TILT =====================
+  document.querySelectorAll('.work-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${y * -3}deg) rotateY(${x * 3}deg) translateY(-6px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  // ===================== BLUEPRINT GRID CANVAS (HERO BG) =====================
+  const canvas = document.getElementById('grid-canvas');
+  const ctx = canvas.getContext('2d');
+  let mouseX = 0, mouseY = 0, w, h;
+
+  function resize() {
+    w = canvas.width = canvas.offsetWidth * devicePixelRatio;
+    h = canvas.height = canvas.offsetHeight * devicePixelRatio;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX / window.innerWidth - 0.5;
+    mouseY = e.clientY / window.innerHeight - 0.5;
+  });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const spacing = 46 * devicePixelRatio;
+  let t = 0;
+
+  function drawGrid() {
+    ctx.clearRect(0, 0, w, h);
+    const offsetX = mouseX * 18 * devicePixelRatio;
+    const offsetY = mouseY * 18 * devicePixelRatio;
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.02)';
+    ctx.lineWidth = 1;
+
+    for (let x = -spacing; x < w + spacing; x += spacing) {
+      ctx.beginPath();
+      ctx.moveTo(x + offsetX, 0);
+      ctx.lineTo(x + offsetX, h);
+      ctx.stroke();
+    }
+    for (let y = -spacing; y < h + spacing; y += spacing) {
+      ctx.beginPath();
+      ctx.moveTo(0, y + offsetY);
+      ctx.lineTo(w, y + offsetY);
+      ctx.stroke();
+    }
+
+    const cols = Math.ceil(w / spacing) + 2;
+    const rows = Math.ceil(h / spacing) + 2;
+    for (let i = 0; i < cols; i++) {
+      for (let j = 0; j < rows; j++) {
+        const px = i * spacing + offsetX - spacing;
+        const py = j * spacing + offsetY - spacing;
+        const pulse = Math.sin(t * 0.02 + i * 0.7 + j * 0.5);
+        if (pulse > 0.92) {
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(0, 149, 255,' + (pulse - 0.85) + ')';
+          ctx.arc(px, py, 3 * devicePixelRatio, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+    t++;
+    if (!reduceMotion) requestAnimationFrame(drawGrid);
+  }
+  drawGrid();
+
+  // ===================== CONTACT FORM (mailto) =====================
+  const form = document.getElementById('contactForm');
+  const formMsg = document.getElementById('formMsg');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('fname').value;
+    const email = document.getElementById('femail').value;
+    const message = document.getElementById('fmsg').value;
+    const subject = encodeURIComponent('New project inquiry from ' + name);
+    const body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
+    window.location.href = `mailto:hello@abdullah.studio?subject=${subject}&body=${body}`;
+    formMsg.textContent = 'Opening your email app...';
+    setTimeout(() => { formMsg.textContent = ''; }, 4000);
+  });
+</script>
+</body>
+</html>
